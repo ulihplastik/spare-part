@@ -1,39 +1,48 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
-// Get environment variables
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-
-// Validate environment variables
-if (!supabaseUrl || !supabaseAnonKey) {
-    throw new Error(
-        '❌ ERROR: Supabase credentials are missing!\n\n' +
-        'Please create a .env.local file in the root directory and add:\n' +
-        'NEXT_PUBLIC_SUPABASE_URL=your-project-url\n' +
-        'NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key\n\n' +
-        'You can find these values in your Supabase project settings.\n' +
-        'Visit: https://supabase.com/dashboard → Your Project → Settings → API'
-    );
+function cleanEnv(value?: string): string {
+    return (value ?? '').trim().replace(/^['"]|['"]$/g, '');
 }
 
-// Configure URL for transaction pooler (port 6543) for better performance
-// Only use pooler URL in production, use direct connection in development
-const poolerUrl = supabaseUrl.replace(':5432', ':6543');
-const connectionUrl = process.env.NODE_ENV === 'production' ? poolerUrl : supabaseUrl;
+let _supabase: SupabaseClient | null = null;
 
-// Create Supabase client with optimized settings for free tier
-export const supabase = createClient(connectionUrl, supabaseAnonKey, {
-    auth: {
-        persistSession: false, // Disable session persistence for server-side
-        autoRefreshToken: false,
-    },
-    db: {
-        schema: 'public',
-    },
-    global: {
-        headers: {
-            'x-application-name': 'stock-management',
+function getSupabaseClient(): SupabaseClient {
+    if (_supabase) return _supabase;
+
+    const supabaseUrl = cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_URL);
+    const supabaseAnonKey = cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+
+    if (!supabaseUrl || !supabaseAnonKey) {
+        throw new Error(
+            '❌ ERROR: Supabase credentials are missing!\n\n' +
+            'Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local or Vercel Environment Variables.'
+        );
+    }
+
+    _supabase = createClient(supabaseUrl, supabaseAnonKey, {
+        auth: {
+            persistSession: false,
+            autoRefreshToken: false,
         },
+        db: {
+            schema: 'public',
+        },
+        global: {
+            headers: {
+                'x-application-name': 'stock-management',
+            },
+        },
+    });
+
+    return _supabase;
+}
+
+// Lazy proxy so module evaluation during `next build` (Collecting page data) never crashes
+export const supabase = new Proxy({} as SupabaseClient, {
+    get(_target, prop, receiver) {
+        const client = getSupabaseClient();
+        const value = Reflect.get(client, prop, client);
+        return typeof value === 'function' ? value.bind(client) : value;
     },
 });
 

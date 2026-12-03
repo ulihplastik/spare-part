@@ -1,6 +1,8 @@
 import { getAllItems, getAllStaff } from '@/services/data.service';
 import { DataEntryClient } from './DataEntryClient';
 
+export const dynamic = 'force-dynamic';
+
 export default async function DataEntryPage() {
     const items = await getAllItems();
     const staff = await getAllStaff();

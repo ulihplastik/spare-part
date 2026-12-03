@@ -1,6 +1,8 @@
 import { getAllStockInfo } from '@/services/stock.service';
 import { CariPartClient } from './CariPartClient';
 
+export const dynamic = 'force-dynamic';
+
 export default async function CariPartPage() {
     const stockInfo = await getAllStockInfo();
 

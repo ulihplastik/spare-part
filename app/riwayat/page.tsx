@@ -1,6 +1,8 @@
 import { getAllTransactions } from '@/services/transaction.service';
 import { RiwayatClient } from './RiwayatClient';
 
+export const dynamic = 'force-dynamic';
+
 export default async function RiwayatPage() {
     const transactions = await getAllTransactions();
 
