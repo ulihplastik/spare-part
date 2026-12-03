@@ -37,14 +37,14 @@ function SidebarContent({ onLinkClick }: { onLinkClick?: () => void }) {
                 <div className="w-10 h-10 rounded-full bg-white p-1 flex items-center justify-center flex-shrink-0 shadow-sm overflow-hidden">
                     <Image
                         src="/logo.png"
-                        alt="UPL Logo"
+                        alt="CV ULIH PLASTIK Logo"
                         width={36}
                         height={36}
                         className="w-full h-full object-contain"
                     />
                 </div>
                 <h1 className="text-xs md:text-sm font-bold text-white leading-tight">
-                    ASET<br />ULU PLASTIK LATERSIA
+                    ASET<br />CV ULIH PLASTIK
                 </h1>
             </div>
 
@@ -75,7 +75,7 @@ function SidebarContent({ onLinkClick }: { onLinkClick?: () => void }) {
 
             {/* Footer */}
             <div className="p-4 border-t border-gray-200">
-                <p className="text-xs text-center text-gray-500">© 2026 PT UPL</p>
+                <p className="text-xs text-center text-gray-500">© 2026 CV ULIH PLASTIK</p>
             </div>
         </div>
     );
@@ -103,14 +103,14 @@ export function Sidebar() {
                     <div className="w-8 h-8 rounded-full bg-white p-0.5 border border-gray-200 shadow-sm flex items-center justify-center flex-shrink-0 overflow-hidden">
                         <Image
                             src="/logo.png"
-                            alt="UPL Logo"
+                            alt="CV ULIH PLASTIK Logo"
                             width={28}
                             height={28}
                             className="w-full h-full object-contain"
                         />
                     </div>
                     <h1 className="text-sm font-bold text-gray-900">
-                        STOK & SPAREPART UPL
+                        STOK & SPAREPART CV ULIH PLASTIK
                     </h1>
                 </div>
             </div>

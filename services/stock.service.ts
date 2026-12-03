@@ -224,7 +224,18 @@ export const getDashboardStats = unstable_cache(
             };
         } catch (error) {
             console.error('Error getting dashboard stats:', error);
-            throw error;
+            return {
+                totalValue: 0,
+                totalItems: 0,
+                criticalCount: 0,
+                outOfStockCount: 0,
+                lowStockCount: 0,
+                criticalItems: [],
+                outOfStockItems: [],
+                lowStockItems: [],
+                mostUsedItems: [],
+                recentTransactions: [],
+            };
         }
     },
     ['dashboard-stats'],

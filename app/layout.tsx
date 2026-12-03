@@ -6,8 +6,8 @@ import { MainLayout } from "@/components/layout/MainLayout";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "STOK BARANG ULU PLASTIK LATERSIA",
-  description: "Sistem Manajemen Stok Barang - PT Ulu Plastik Latersia",
+  title: "STOK BARANG CV ULIH PLASTIK",
+  description: "Sistem Manajemen Stok Barang - CV ULIH PLASTIK",
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Stok UPL",
+    title: "Stok CV ULIH PLASTIK",
   },
 };
 

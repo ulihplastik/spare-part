@@ -112,7 +112,7 @@ export function AnggaranClient({ stockInfo }: AnggaranClientProps) {
         // Subtitle
         doc.setFontSize(14);
         doc.setFont('helvetica', 'normal');
-        doc.text('PT ULU PLASTIK LATERSIA', 105, 28, { align: 'center' });
+        doc.text('CV ULIH PLASTIK', 105, 28, { align: 'center' });
 
         // Budget info
         doc.setFontSize(10);

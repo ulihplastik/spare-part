@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'STOK BARANG ULU PLASTIK LATERSIA',
-    short_name: 'Stok UPL',
-    description: 'Sistem Manajemen Stok Barang - PT Ulu Plastik Latersia',
+    name: 'STOK BARANG CV ULIH PLASTIK',
+    short_name: 'CV ULIH PLASTIK',
+    description: 'Sistem Manajemen Stok Barang - CV ULIH PLASTIK',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',
